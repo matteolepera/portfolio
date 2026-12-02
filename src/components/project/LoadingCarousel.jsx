@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { IconChevronLeft, IconChevronRight } from "@tabler/icons-react";
 import useCarousel from "../../hooks/useCarousel";
+import { preloadImage, screenAttributes } from "../../lib/images";
 import DeviceFrame from "./DeviceFrame";
 
 const LABEL = "font-semibold tracking-[0.08em] uppercase [font-stretch:75%]";
@@ -9,6 +11,12 @@ const ARROW =
 
 export default function LoadingCarousel({ images, projectName }) {
   const { index, count, next, prev, goTo, bind } = useCarousel(images.length);
+  const upcoming = count > 1 ? images[(index + 1) % count] : null;
+
+  // La schermata successiva è già scaricata quando si cambia
+  useEffect(() => {
+    if (upcoming) preloadImage(screenAttributes(upcoming));
+  }, [upcoming]);
 
   if (count === 0) {
     return (
