@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-matteo-le-pera.netlify.app/sitemap.xml

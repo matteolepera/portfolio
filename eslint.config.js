@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // Configurazioni e script girano in Node, non nel browser
-    files: ["*.config.js", "scripts/**/*.{js,mjs}"],
+    files: ["*.config.js", "vite/**/*.js", "scripts/**/*.{js,mjs}"],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
   },
