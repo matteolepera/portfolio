@@ -1,0 +1,6 @@
+# Le impostazioni di build restano quelle della dashboard Netlify:
+# qui solo Image CDN e header.
+
+[images]
+  # Le schermate su Supabase Storage possono passare dall'Image CDN
+  remote_images = ["https://[a-z0-9]+\\.supabase\\.co/storage/v1/object/public/project-images/.*"]
