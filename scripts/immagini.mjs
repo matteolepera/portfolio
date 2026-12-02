@@ -27,6 +27,13 @@ function fail(message) {
   process.exit(1);
 }
 
+// Errori del database con un suggerimento per i casi noti
+function describe(error) {
+  if (error.code === "42501")
+    return `${error.message}\n  La chiave segreta non ha i permessi sulle tabelle: applica la migrazione 20261202000100_permessi_service_role.sql`;
+  return error.message;
+}
+
 function client() {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.SUPABASE_SECRET_KEY;
@@ -70,7 +77,7 @@ async function add(supabase, [projectId, file], options) {
     .select("id")
     .eq("id", projectId)
     .maybeSingle();
-  if (projectError) fail(projectError.message);
+  if (projectError) fail(describe(projectError));
   if (!project) fail(`Progetto "${projectId}" non trovato`);
 
   const path = `${projectId}/${basename(file)}`;
@@ -104,7 +111,7 @@ async function add(supabase, [projectId, file], options) {
   });
   if (error) {
     await supabase.storage.from(BUCKET).remove([path]);
-    fail(`Inserimento nel database non riuscito: ${error.message}`);
+    fail(`Inserimento nel database non riuscito: ${describe(error)}`);
   }
 
   console.log(
@@ -118,7 +125,7 @@ async function migrate(supabase) {
     .from("project_images")
     .select("id, src")
     .like("src", "/images/%");
-  if (error) fail(error.message);
+  if (error) fail(describe(error));
   if (rows.length === 0) return console.log("Niente da migrare.");
 
   for (const row of rows) {
@@ -130,7 +137,7 @@ async function migrate(supabase) {
       .from("project_images")
       .update({ src: path, width: image.width, height: image.height })
       .eq("id", row.id);
-    if (updateError) fail(updateError.message);
+    if (updateError) fail(describe(updateError));
 
     console.log(`✔ ${row.src} → ${BUCKET}/${path}`);
   }
