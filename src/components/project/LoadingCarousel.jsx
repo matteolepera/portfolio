@@ -38,7 +38,7 @@ export default function LoadingCarousel({ images, projectName }) {
       {...bind}
       className="overflow-hidden rounded-2xl border border-line bg-bg outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
     >
-      <div className="relative flex aspect-video items-center justify-center overflow-hidden bg-surface px-4 pt-4 pb-10 md:px-8 md:pt-8 md:pb-14">
+      <div className="relative flex aspect-video items-center justify-center [container-type:size] overflow-hidden bg-surface px-4 pt-4 pb-10 md:px-8 md:pt-8 md:pb-14">
         <DeviceFrame
           key={current.src}
           image={current}
