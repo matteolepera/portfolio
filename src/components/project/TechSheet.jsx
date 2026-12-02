@@ -8,7 +8,7 @@ export default function TechSheet({ project }) {
     { label: "Stagione", value: project.season },
     { label: "Durata", value: project.duration },
     { label: "Squadra", value: project.team },
-  ];
+  ].filter((row) => row.value);
 
   return (
     <aside

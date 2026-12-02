@@ -1,12 +1,18 @@
 import { IconCheck } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import StackBadges from "../ui/StackBadges";
+import { responsiveImage } from "../../lib/images";
+
+const COVER_SIZES =
+  "(min-width: 1200px) 540px, (min-width: 1024px) 45vw, 100vw";
 
 const LABEL =
   "text-[11px] font-semibold tracking-[0.08em] uppercase [font-stretch:75%]";
 
 export default function MissionBriefing({ project }) {
-  const lastLap = project.laps.length - 1;
+  const laps = project.laps ?? [];
+  const cover = responsiveImage(project.cover, COVER_SIZES);
+  const lastLap = laps.length - 1;
 
   return (
     <article className="rounded-2xl border-l-4 border-accent bg-surface transition-colors duration-500">
@@ -27,15 +33,15 @@ export default function MissionBriefing({ project }) {
         {/* Schermata di caricamento della missione */}
         <div className="self-start overflow-hidden rounded-xl border border-line bg-bg">
           <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-surface">
-            {project.image ? (
+            {cover ? (
               <img
-                src={project.image}
-                alt={`Anteprima di ${project.name}`}
-                width="1600"
-                height="1000"
+                {...cover}
+                alt={project.cover.alt || `Anteprima di ${project.name}`}
+                width={project.cover.width ?? 1600}
+                height={project.cover.height ?? 1000}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover"
+                className="size-full object-cover object-top"
               />
             ) : (
               <span className={`${LABEL} text-muted`}>
@@ -43,14 +49,16 @@ export default function MissionBriefing({ project }) {
               </span>
             )}
 
-            <div
-              aria-hidden="true"
-              className="absolute bottom-3 -left-3 skew-x-[-14deg] bg-accent py-0.5 pr-4 pl-6 md:bottom-5 md:py-1 md:pr-5 md:pl-7"
-            >
-              <span className="block skew-x-[14deg] text-sm font-black text-on-accent uppercase italic md:text-base">
-                {project.subtitle}
-              </span>
-            </div>
+            {project.subtitle && (
+              <div
+                aria-hidden="true"
+                className="absolute bottom-3 -left-3 skew-x-[-14deg] bg-accent py-0.5 pr-4 pl-6 md:bottom-5 md:py-1 md:pr-5 md:pl-7"
+              >
+                <span className="block skew-x-[14deg] text-sm font-black text-on-accent uppercase italic md:text-base">
+                  {project.subtitle}
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center justify-end gap-2 bg-[#0b0014] px-3.5 py-2">
@@ -68,39 +76,43 @@ export default function MissionBriefing({ project }) {
           </h3>
           <p className="mt-3 text-muted md:text-lg">{project.description}</p>
 
-          <p className={`${LABEL} mt-6 mb-2 text-muted`}>Obiettivi</p>
-          <ol className="flex flex-col gap-1.5 text-sm">
-            {project.laps.map((lap, index) => {
-              const current = index === lastLap;
+          {laps.length > 0 && (
+            <>
+              <p className={`${LABEL} mt-6 mb-2 text-muted`}>Obiettivi</p>
+              <ol className="flex flex-col gap-1.5 text-sm">
+                {laps.map((lap, index) => {
+                  const current = index === lastLap;
 
-              return (
-                <li
-                  key={lap.id}
-                  className={`flex items-center gap-2.5 ${current ? "font-bold text-[#ffc857]" : "text-muted"}`}
-                >
-                  {current ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-3 shrink-0 border-2 border-current"
-                    />
-                  ) : (
-                    <IconCheck
-                      size={14}
-                      stroke={3}
-                      aria-hidden="true"
-                      className="shrink-0 text-[#72f1b8]"
-                    />
-                  )}
-                  <span className={current ? "" : "line-through"}>
-                    {lap.short}
-                  </span>
-                  <span className="sr-only">
-                    {current ? "in corso" : "completato"}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+                  return (
+                    <li
+                      key={lap.id}
+                      className={`flex items-center gap-2.5 ${current ? "font-bold text-[#ffc857]" : "text-muted"}`}
+                    >
+                      {current ? (
+                        <span
+                          aria-hidden="true"
+                          className="size-3 shrink-0 border-2 border-current"
+                        />
+                      ) : (
+                        <IconCheck
+                          size={14}
+                          stroke={3}
+                          aria-hidden="true"
+                          className="shrink-0 text-[#72f1b8]"
+                        />
+                      )}
+                      <span className={current ? "" : "line-through"}>
+                        {lap.short}
+                      </span>
+                      <span className="sr-only">
+                        {current ? "in corso" : "completato"}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          )}
 
           <StackBadges
             role={project.role}
@@ -115,14 +127,16 @@ export default function MissionBriefing({ project }) {
             >
               Avvia la missione →
             </Link>
-            <a
-              href={project.linkUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="py-2 text-sm text-muted"
-            >
-              {project.linkLabel} ↗
-            </a>
+            {project.linkUrl && (
+              <a
+                href={project.linkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2 text-sm text-muted"
+              >
+                {project.linkLabel ?? "Scopri di più"} ↗
+              </a>
+            )}
           </div>
         </div>
       </div>

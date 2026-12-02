@@ -26,4 +26,10 @@ export default defineConfig([
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },
+  {
+    // Configurazioni e script girano in Node, non nel browser
+    files: ["*.config.js", "vite/**/*.js", "scripts/**/*.{js,mjs}"],
+    extends: [js.configs.recommended],
+    languageOptions: { globals: globals.node },
+  },
 ]);

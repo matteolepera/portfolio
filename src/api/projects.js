@@ -14,7 +14,7 @@ function toProject(row) {
     description: row.description,
     role: row.role,
     stack: row.stack ?? [],
-    image: row.image,
+    status: row.status ?? (row.position === "P1" ? "in_progress" : "completed"),
     repos: row.repos ?? [],
     linkLabel: row.link_label,
     linkUrl: row.link_url,
@@ -35,12 +35,24 @@ function toProject(row) {
             short: lap.short,
           }))
         : null,
-    gallery: row.project_images.map((image) => ({
-      src: image.src,
-      label: image.label,
-      alt: image.alt,
-      device: image.device,
-    })),
+    gallery: row.project_images.map(toImage),
+    cover: toImage(
+      row.project_images.find((image) => image.is_cover) ??
+        row.project_images[0],
+    ),
+  };
+}
+
+function toImage(image) {
+  if (!image) return null;
+
+  return {
+    src: image.src,
+    label: image.label,
+    alt: image.alt,
+    device: image.device ?? "desktop",
+    width: image.width ?? null,
+    height: image.height ?? null,
   };
 }
 

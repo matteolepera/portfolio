@@ -102,7 +102,7 @@ export default function ProjectPage() {
   if (!project) return <NotFound />;
 
   const isVi = theme === "vi";
-  const inProgress = project.position === "P1";
+  const inProgress = project.status === "in_progress";
 
   return (
     <>

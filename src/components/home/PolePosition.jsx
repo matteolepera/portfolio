@@ -1,11 +1,17 @@
 import { Link } from "react-router-dom";
 import StackBadges from "../ui/StackBadges";
+import { responsiveImage } from "../../lib/images";
+
+const COVER_SIZES =
+  "(min-width: 1200px) 540px, (min-width: 1024px) 45vw, 100vw";
 
 const LABEL =
   "text-[11px] font-semibold tracking-[0.08em] uppercase [font-stretch:75%]";
 
 export default function PolePosition({ project }) {
-  const lastLap = project.laps.length - 1;
+  const laps = project.laps ?? [];
+  const cover = responsiveImage(project.cover, COVER_SIZES);
+  const lastLap = laps.length - 1;
 
   return (
     <article className="rounded-2xl border-t-[3px] border-l-[3px] border-accent bg-surface transition-colors duration-500">
@@ -25,15 +31,15 @@ export default function PolePosition({ project }) {
 
       <div className="grid gap-5 p-4 md:p-6 lg:grid-cols-2 lg:gap-8">
         <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-xl border border-line bg-bg">
-          {project.image ? (
+          {cover ? (
             <img
-              src={project.image}
-              alt={`Anteprima di ${project.name}`}
-              width="1600"
-              height="1000"
+              {...cover}
+              alt={project.cover.alt || `Anteprima di ${project.name}`}
+              width={project.cover.width ?? 1600}
+              height={project.cover.height ?? 1000}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover"
+              className="size-full object-cover object-top"
             />
           ) : (
             <span className={`${LABEL} text-muted`}>
@@ -58,33 +64,37 @@ export default function PolePosition({ project }) {
             className="mt-4"
           />
 
-          <p className={`${LABEL} mt-6 mb-2 text-muted`}>Tempi sul giro</p>
-          <ol className="flex flex-col gap-2 text-sm">
-            {project.laps.map((lap, index) => {
-              const current = index === lastLap;
+          {laps.length > 0 && (
+            <>
+              <p className={`${LABEL} mt-6 mb-2 text-muted`}>Tempi sul giro</p>
+              <ol className="flex flex-col gap-2 text-sm">
+                {laps.map((lap, index) => {
+                  const current = index === lastLap;
 
-              return (
-                <li
-                  key={lap.id}
-                  className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-3"
-                >
-                  <span
-                    className={`${LABEL} ${current ? "text-sector" : "text-muted"}`}
-                  >
-                    G{lap.id}
-                  </span>
-                  <span>{lap.short}</span>
-                  <span
-                    aria-hidden="true"
-                    className={`h-1 w-[22px] rounded-full ${current ? "bg-sector" : "bg-hi"}`}
-                  />
-                  <span className="sr-only">
-                    {current ? "in corso" : "completato"}
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
+                  return (
+                    <li
+                      key={lap.id}
+                      className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-3"
+                    >
+                      <span
+                        className={`${LABEL} ${current ? "text-sector" : "text-muted"}`}
+                      >
+                        G{lap.id}
+                      </span>
+                      <span>{lap.short}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-1 w-[22px] rounded-full ${current ? "bg-sector" : "bg-hi"}`}
+                      />
+                      <span className="sr-only">
+                        {current ? "in corso" : "completato"}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          )}
 
           <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-1">
             <Link
@@ -93,14 +103,16 @@ export default function PolePosition({ project }) {
             >
               Apri il progetto →
             </Link>
-            <a
-              href={project.linkUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="py-2 text-sm text-muted"
-            >
-              {project.linkLabel} ↗
-            </a>
+            {project.linkUrl && (
+              <a
+                href={project.linkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2 text-sm text-muted"
+              >
+                {project.linkLabel ?? "Scopri di più"} ↗
+              </a>
+            )}
           </div>
         </div>
       </div>
