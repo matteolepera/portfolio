@@ -8,7 +8,7 @@ async function fetchProjectIds({
   VITE_SUPABASE_PUBLISHABLE_KEY,
 }) {
   const response = await fetch(
-    `${VITE_SUPABASE_URL}/rest/v1/projects?select=id,updated_at&order=sort_order`,
+    `${VITE_SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/projects?select=id,updated_at&order=sort_order`,
     { headers: { apikey: VITE_SUPABASE_PUBLISHABLE_KEY } },
   );
   if (!response.ok) throw new Error(`Supabase ha risposto ${response.status}`);

@@ -1,6 +1,6 @@
 import { PostgrestClient } from "@supabase/postgrest-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL;
+const url = import.meta.env.VITE_SUPABASE_URL?.replace(/\/+$/, "");
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 if (!url || !key) {

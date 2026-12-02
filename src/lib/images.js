@@ -1,4 +1,5 @@
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+// Senza la barra finale, che altrimenti raddoppierebbe nei percorsi
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL?.replace(/\/+$/, "");
 const BUCKET = "project-images";
 
 // Su Netlify le immagini passano dall'Image CDN, che le ridimensiona e
