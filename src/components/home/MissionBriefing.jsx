@@ -1,12 +1,17 @@
 import { IconCheck } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import StackBadges from "../ui/StackBadges";
+import { responsiveImage } from "../../lib/images";
+
+const COVER_SIZES =
+  "(min-width: 1200px) 540px, (min-width: 1024px) 45vw, 100vw";
 
 const LABEL =
   "text-[11px] font-semibold tracking-[0.08em] uppercase [font-stretch:75%]";
 
 export default function MissionBriefing({ project }) {
   const laps = project.laps ?? [];
+  const cover = responsiveImage(project.cover, COVER_SIZES);
   const lastLap = laps.length - 1;
 
   return (
@@ -28,15 +33,15 @@ export default function MissionBriefing({ project }) {
         {/* Schermata di caricamento della missione */}
         <div className="self-start overflow-hidden rounded-xl border border-line bg-bg">
           <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-surface">
-            {project.image ? (
+            {cover ? (
               <img
-                src={project.image}
-                alt={`Anteprima di ${project.name}`}
-                width="1600"
-                height="1000"
+                {...cover}
+                alt={project.cover.alt || `Anteprima di ${project.name}`}
+                width={project.cover.width ?? 1600}
+                height={project.cover.height ?? 1000}
                 loading="lazy"
                 decoding="async"
-                className="size-full object-cover"
+                className="size-full object-cover object-top"
               />
             ) : (
               <span className={`${LABEL} text-muted`}>
