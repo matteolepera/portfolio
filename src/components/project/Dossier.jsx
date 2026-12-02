@@ -21,6 +21,9 @@ const ITEMS = [
 ];
 
 export default function Dossier({ debrief }) {
+  const items = ITEMS.filter((item) => debrief[item.key]);
+  if (items.length === 0) return null;
+
   return (
     <section aria-labelledby="dossier-title">
       <h2
@@ -30,7 +33,7 @@ export default function Dossier({ debrief }) {
         Dossier della missione
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
-        {ITEMS.map((item) => (
+        {items.map((item) => (
           <article
             key={item.key}
             className={`rounded-xl border-l-4 bg-surface p-4 transition-colors duration-500 md:p-5 ${item.border}`}

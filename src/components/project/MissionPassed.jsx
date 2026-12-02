@@ -8,7 +8,7 @@ export default function MissionPassed({ project, inProgress }) {
     { label: "Anno", value: project.season },
     { label: "Tempo impiegato", value: project.duration },
     { label: "Squadra", value: project.team },
-  ];
+  ].filter((row) => row.value);
 
   return (
     <header className="text-center">

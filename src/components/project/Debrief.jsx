@@ -9,13 +9,16 @@ const ITEMS = [
 ];
 
 export default function Debrief({ debrief }) {
+  const items = ITEMS.filter((item) => debrief[item.key]);
+  if (items.length === 0) return null;
+
   return (
     <section aria-labelledby="debrief-title">
       <h2 id="debrief-title" className={`${LABEL} mb-3 text-muted`}>
         Debriefing con l'ingegnere di pista
       </h2>
       <div className="grid gap-3 md:grid-cols-2">
-        {ITEMS.map((item) => (
+        {items.map((item) => (
           <article
             key={item.key}
             className="rounded-xl border border-line bg-surface p-4 transition-colors duration-500 md:p-5"
